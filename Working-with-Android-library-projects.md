@@ -4,7 +4,7 @@ To build a multi-project build, the simplest way is to create a wrapper director
  * `- myandroidappproject (your actual android application project)
  * `- menu-drawer-library (android library-project)
 
-Next, create a ```Build.scala``` inside of ```root-project/project```. The ```root project/project/Build.scala``` should look like this:
+Next, create a ```Build.scala``` inside of ```root-project/project```. The ```root-project/project/Build.scala``` should look like this:
 
 ```scala
 import sbt._
