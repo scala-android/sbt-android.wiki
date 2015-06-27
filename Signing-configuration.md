@@ -47,8 +47,12 @@ To prompt for passwords, add something like this to your build:
     apkSigningConfig in Android := Option(
       PromptStorepassSigningConfig(
         //Ask for keystore password only. 
-        //To ask for both keystore and key paswords, use PromptPasswordsSigningConfig instead
-        keystore = new File(Path.userHome.absolutePath + "/.android/release.keystore"),
+        //To ask for both keystore and key paswords, 
+        //use PromptPasswordsSigningConfig instead
+        keystore = new File(
+          Path.userHome.absolutePath + 
+            "/.android/release.keystore"
+        ),
         alias = "my-alias")
     )
 ```
