@@ -37,3 +37,20 @@ Putting the signing configuration in your version control ignore file should be 
     [info] zipaligned: android-release.apk
     [success] Total time: 7 s, completed 25-Jun-2015 20:02:47
 ```
+
+#### Prompting for passwords
+
+On the other hand, if you'd rather prompt for keystore and key passwords when running `package-release`, use an alternative [signing config](https://github.com/pfn/android-sdk-plugin/blob/master/src/signing.scala)
+
+To prompt for passwords, add something like this to your build:
+```Scala
+    apkSigningConfig in Android := Option(
+      PromptStorepassSigningConfig(
+        //Ask for keystore password only. 
+        //To ask for both keystore and key paswords, use PromptPasswordsSigningConfig instead
+        keystore = new File(Path.userHome.absolutePath + "/.android/release.keystore"),
+        alias = "my-alias")
+    )
+```
+
+
